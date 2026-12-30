@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rectex Invoice</title>
+<style>body{font-family:Inter,system-ui,sans-serif;background:#05090E;color:#E8F1F8;margin:0;padding:24px}
+.card{max-width:760px;margin:auto;background:#0A1118;border:1px solid #1B2A38;border-radius:16px;padding:24px}
+h1{margin:0 0 4px}.sub{color:#8FB3CC;margin-bottom:20px}label{display:block;font-size:13px;color:#8FB3CC;margin:12px 0 4px}
+input{width:100%;box-sizing:border-box;background:#05090E;border:1px solid #1B2A38;border-radius:8px;color:#fff;padding:10px}
+.row{display:grid;grid-template-columns:1fr 90px 110px;gap:8px;margin-bottom:8px}
+button{background:#0B84D6;color:#fff;border:0;border-radius:8px;padding:11px 18px;font-weight:600;cursor:pointer}
+.total{font-size:22px;font-weight:700;text-align:right;margin:16px 0}
+@media print{body{background:#fff;color:#000}.card{border:0}button{display:none}input{border:0;color:#000;background:#fff}}</style></head>
+<body><div class="card"><h1>Invoice</h1><div class="sub">Rectex invoice generator — free, no account, print to PDF.</div>
+<label>From</label><input id="from" value="Rectex — rectex.org">
+<label>Bill to</label><input id="to" placeholder="Client name">
+<label>Items (description / qty / price)</label><div id="items"></div>
+<button onclick="addRow()">+ Add item</button>
+<label>Tax %</label><input id="tax" type="number" value="0" oninput="calc()">
+<div class="total" id="total">$0.00</div>
+<button onclick="window.print()">Print / Save PDF</button></div>
+<script>
+function addRow(d="",q=1,p=0){const r=document.createElement("div");r.className="row";
+r.innerHTML=`<input placeholder="Description" value="${d}"><input type="number" value="${q}" min="0"><input type="number" value="${p}" min="0" step="0.01">`;
+r.querySelectorAll("input").forEach(i=>i.oninput=calc);document.getElementById("items").appendChild(r);calc();}
+function calc(){let s=0;document.querySelectorAll(".row").forEach(r=>{const i=r.querySelectorAll("input");s+=(+i[1].value||0)*(+i[2].value||0);});
+s*=1+(+document.getElementById("tax").value||0)/100;
+document.getElementById("total").textContent="$"+s.toFixed(2);}
+addRow("Business Website",1,99);addRow("Care Plan (1 month)",1,25);
+</script></body></html>
